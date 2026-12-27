@@ -1,53 +1,73 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRef, useSyncExternalStore } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { useEffect, useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import type { Lang } from '@/lib/types'
 import { href, tr } from '@/lib/i18n'
-import { Ivy } from './ivy'
+import { Sign } from './sign'
 
-const useWide = () => useSyncExternalStore(c => { const m = matchMedia('(min-width: 900px)'); m.addEventListener('change', c); return () => m.removeEventListener('change', c) }, () => matchMedia('(min-width: 900px)').matches, () => true)
-
-/** La photo plein écran se resserre au défilement jusqu'à devenir la niche de pierre rétroéclairée de la salle. */
-export function Hero({ lang, image, tagline, story }: { lang: Lang; image: string; tagline: string; story: string }) {
-  const t = tr(lang), ref = useRef<HTMLElement>(null), still = useReducedMotion(), wide = useWide()
-  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const p = useTransform(raw, [0, .72], [0, 1], { clamp: true })
-  const T = wide ? { top: '15%', left: '9%', right: '57%', bottom: '9%' } : { top: '13%', left: '20%', right: '20%', bottom: '50%' }
-  const top = useTransform(p, [0, 1], ['0%', T.top]), left = useTransform(p, [0, 1], ['0%', T.left]), right = useTransform(p, [0, 1], ['0%', T.right]), bottom = useTransform(p, [0, 1], ['0%', T.bottom])
-  const radius = useTransform(p, [0, .25, 1], ['0px 0px 0px 0px', '300px 300px 0px 0px', '900px 900px 0px 0px'])
-  const glow = useTransform(p, [.45, 1], [0, 1]), dark = useTransform(p, [0, .8], [1, 0]), intro = useTransform(p, [0, .3], [1, 0]), lift = useTransform(p, [0, .4], [0, -90])
-  const text = useTransform(p, [.84, 1], [0, 1]), rise = useTransform(p, [.82, 1], [40, 0]), vine = useTransform(p, [.4, 1], [-260, 0])
-  const pe = useTransform(p, v => (v > .3 ? 'none' : 'auto'))
+export const SCENE = '/photos/salle.jpg'
+const useShift = (v: MotionValue<number>, k: number) => useTransform(v, n => n * -k)
+const soft = { stiffness: 90, damping: 26, mass: .5 }
+function Layer({ name, className = '', eager = false }: { name: string; className?: string; eager?: boolean }) {
   return (
-    <section ref={ref} className={`lime relative -mt-0 ${still ? '' : 'h-[230svh]'}`}>
-      <div className={still ? 'relative min-h-svh' : 'sticky top-0 h-svh overflow-hidden'}>
-        <motion.div aria-hidden style={{ top, left, right, bottom, borderRadius: radius, opacity: glow }} className="halo absolute" />
-        <motion.div style={{ top, left, right, bottom, borderRadius: radius }} className="absolute overflow-hidden bg-ink">
-          <Image src={image} alt={t('Burger smashé au cheddar fondu, dans un pain brioché', 'Smashed burger with melted cheddar in a brioche bun')} fill priority sizes="100vw" quality={80} className="object-cover object-[50%_52%]" />
-          <motion.div style={{ opacity: dark }} className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_60%,rgb(15_22_18/.12),rgb(15_22_18/.72))]" />
-        </motion.div>
-        <motion.div style={{ opacity: intro, y: lift, pointerEvents: pe }} className="absolute inset-0 flex flex-col items-center justify-between px-5 pt-[13svh] pb-[calc(168px+env(safe-area-inset-bottom))] text-center text-white md:pb-14">
-          <div><h1 className="neon neon-on text-[clamp(96px,21vw,300px)]"><span className="sr-only">Dam’Oui, restaurant à Saint-Pierre-Quiberon</span><span aria-hidden>Dam’oui</span></h1></div>
-          <div className="flex flex-col items-center gap-6">
-            <p className="max-w-[30ch] text-[clamp(19px,2vw,25px)] leading-snug font-medium [text-shadow:0_1px_18px_rgb(0_0_0/.6)]">{tagline}</p>
-            <div className="flex flex-wrap justify-center gap-2.5 max-md:[&_.btn]:px-4 max-md:[&_.btn]:text-[15px]">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcSet={`/scene/large-${name}.webp`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/scene/haut-${name}.webp`} alt="" draggable={false} fetchPriority={eager ? 'high' : 'auto'} className={`absolute inset-0 h-full w-full ${className}`} />
+    </picture>
+  )
+}
+/** La salle au crépuscule : l'enseigne se trace, les lampes s'allument, puis le défilement avance vers la niche de pierre. */
+export function Hero({ lang, image, tagline, story }: { lang: Lang; image: string; tagline: string; story: string }) {
+  const t = tr(lang), ref = useRef<HTMLElement>(null), still = !!useReducedMotion(), scene = image === SCENE
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] }), p = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: .4 })
+  const mx = useMotionValue(0), my = useMotionValue(0), x = useSpring(mx, soft), y = useSpring(my, soft)
+  useEffect(() => {
+    if (still || !matchMedia('(pointer: fine)').matches) return
+    const f = (e: PointerEvent) => { mx.set(e.clientX / innerWidth - .5); my.set(e.clientY / innerHeight - .5) }
+    addEventListener('pointermove', f, { passive: true }); return () => removeEventListener('pointermove', f)
+  }, [still, mx, my])
+  const bx = useShift(x, 10), by = useShift(y, 6), ix = useShift(x, 22), lx = useShift(x, 34), ly = useShift(y, 14), tx = useShift(x, 56), ty = useShift(y, 20)
+  const bg = useTransform(p, [0, 1], [1.02, 1.62]), ivy = useTransform(p, [0, 1], [1.03, 1.9]), ivyY = useTransform(p, [0, .8], ['0%', '-34%'])
+  const lamp = useTransform(p, [0, .8], [1.02, 2.3]), lampY = useTransform(p, [0, .8], ['0%', '-95%']), table = useTransform(p, [0, .8], [1.04, 1.7]), tableY = useTransform(p, [0, .7], ['0%', '55%'])
+  const out = useTransform(p, [0, .3], [1, 0]), lift = useTransform(p, [0, .34], [0, -80]), into = useTransform(p, [.5, .76], [0, 1]), rise = useTransform(p, [.5, .8], [60, 0])
+  const click = useTransform(p, v => (v > .22 ? 'none' : 'auto')), click2 = useTransform(p, v => (v > .6 ? 'auto' : 'none'))
+  const o = 'origin-[70%_56%] portrait:origin-[69%_56%]'
+  return (
+    <section ref={ref} className={`relative bg-walnut text-linen ${still ? '' : 'h-[260svh]'}`}>
+      <div className={still ? 'relative h-svh overflow-hidden' : 'sticky top-0 h-svh overflow-hidden'}>
+        {scene ? (
+          <div role="img" aria-label={t('Illustration inspirée de la salle : suspension tressée, lierre, niche de pierre éclairée et table dressée', 'Illustration inspired by the room: woven pendant, ivy, lit stone niche and laid table')} className="stage absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 portrait:-translate-y-[58%]">
+            <motion.div style={{ scale: bg, x: bx, y: by }} className={`absolute inset-0 ${o}`}><Layer name="fond" eager /></motion.div>
+            <motion.div style={{ scale: ivy, x: ix, y: ivyY }} className="absolute inset-0 origin-[60%_0%]"><Layer name="lierre" className="ivy-sway" /></motion.div>
+            <motion.div style={{ x: lx, y: ly }} className="absolute inset-0"><motion.div style={{ scale: lamp, y: lampY }} className="absolute inset-0 origin-[64%_30%] portrait:origin-[40%_30%]"><Layer name="lampe" className="lamp-hang" /></motion.div></motion.div>
+            <motion.div style={{ x: tx, y: ty }} className="absolute inset-0"><motion.div style={{ scale: table, y: tableY }} className="absolute inset-0 origin-[50%_100%]"><Layer name="table" /></motion.div></motion.div>
+            <Layer name="soir" className="lights-up scale-[1.03]" />
+          </div>
+        ) : <motion.div style={{ scale: bg }} className="absolute inset-0"><Image src={image} alt="" fill priority sizes="100vw" quality={80} className="object-cover" /></motion.div>}
+        <div aria-hidden className="absolute inset-0 landscape:bg-[linear-gradient(90deg,rgb(32_18_9/.80)_0%,rgb(32_18_9/.58)_30%,rgb(32_18_9/.10)_60%,transparent_75%)] portrait:bg-[linear-gradient(0deg,rgb(32_18_9/.92)_0%,rgb(32_18_9/.80)_38%,rgb(32_18_9/.12)_62%,transparent_75%)]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-walnut/75 to-transparent" />
+        <motion.div style={{ opacity: out, y: lift, pointerEvents: click }} className="absolute inset-0 flex items-end pb-[calc(104px+env(safe-area-inset-bottom))] md:items-center md:pt-10 md:pb-0">
+          <div className="wrap">
+            <h1><span className="sr-only">Dam’Oui, restaurant à Saint-Pierre-Quiberon</span><Sign lit draw delay={.5} className="w-[min(58vw,34svh)] md:w-[min(40vw,70svh,600px)]" /></h1>
+            <p className="hero-in mt-4 max-w-[26ch] font-display text-[clamp(21px,2.3vw,34px)] leading-[1.22] md:mt-7" style={{ animationDelay: '2.1s' }}>{tagline}</p>
+            <div className="hero-in mt-5 flex flex-wrap gap-2 max-md:[&_.btn]:px-3.5 max-md:[&_.btn]:text-[14px] md:mt-9 md:gap-3" style={{ animationDelay: '2.4s' }}>
               <Link href={href(lang, '/reserver')} className="btn btn-red">{t('Réserver une table', 'Book a table')}</Link>
-              <Link href={href(lang, '/commander')} className="btn bg-white text-ink hover:bg-plaster">{t('Commander à emporter', 'Order takeaway')}</Link>
+              <Link href={href(lang, '/commander')} className="btn btn-ghost">{t('Commander à emporter', 'Order takeaway')}</Link>
             </div>
           </div>
         </motion.div>
-        <motion.div aria-hidden style={{ y: vine }} className="pointer-events-none absolute inset-x-0 top-0">
-          <Ivy seed={3} length={300} className="absolute top-0 left-[1%] w-[70px] md:w-[100px]" /><Ivy seed={8} length={210} className="absolute top-0 left-[7%] hidden w-[90px] md:block" />
-          <Ivy seed={5} length={170} className="absolute top-0 left-[38%] hidden w-[86px] md:block" /><Ivy seed={11} length={250} className="absolute top-0 right-[2%] w-[70px] md:w-[96px]" />
-        </motion.div>
-        <motion.div style={{ opacity: text, y: rise }} className="absolute inset-x-6 top-[53%] md:inset-x-auto md:top-1/2 md:right-[7%] md:left-[52%] md:-translate-y-1/2">
-          <h2 className="text-[clamp(32px,4.6vw,68px)]">{t('Un chef d’ici, des saveurs d’ailleurs.', 'A local chef, flavours from elsewhere.')}</h2>
-          <p className="mt-4 max-w-[52ch] text-[16px] text-ink-soft md:mt-7 md:text-[19px]">{story}</p>
-          <Link href={href(lang, '/carte')} className="btn btn-line mt-5 md:mt-8">{t('Voir la carte', 'See the menu')}</Link>
-        </motion.div>
+        {!still && <motion.div style={{ opacity: into, y: rise, pointerEvents: click2 }} className="absolute inset-0 flex items-end pb-[calc(104px+env(safe-area-inset-bottom))] md:items-center md:pb-0">
+          <div className="wrap"><Story lang={lang} story={story} /></div>
+        </motion.div>}
       </div>
+      {still && <div className="wrap py-20"><Story lang={lang} story={story} /></div>}
     </section>
   )
+}
+function Story({ lang, story }: { lang: Lang; story: string }) {
+  const t = tr(lang)
+  return <div className="max-w-[600px]"><h2 className="text-[clamp(36px,5vw,76px)]">{t('Un chef d’ici, des saveurs d’ailleurs.', 'A local chef, flavours from elsewhere.')}</h2><p className="mt-4 max-w-[50ch] text-[16px] text-linen/90 md:mt-7 md:text-[19px]">{story}</p><Link href={href(lang, '/carte')} className="btn btn-ghost mt-6 md:mt-9">{t('Voir la carte', 'See the menu')}</Link></div>
 }

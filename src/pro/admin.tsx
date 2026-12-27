@@ -1,4 +1,5 @@
 'use client'
+import { Sign } from '@/components/sign'
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '@/lib/client'
 import type { Role } from '@/lib/types'
@@ -29,7 +30,7 @@ export function Admin({ me, qr, url }: { me: Ctx['me']; qr: string; url: string 
   const say = useCallback((text: string, bad?: boolean) => setToast({ text, bad }), [])
   const act = useCallback(async (name: string, input: unknown, ok = 'Enregistré') => { try { const r = await api('/api/staff/action', { name, input }); if (ok) say(ok); return r.data ?? true } catch (e) { if ((e as ApiError).status === 401) location.href = '/connexion?vers=/admin'; say((e as Error).message, true); return false } }, [say])
   const mods = MODS.filter(x => !x[3] || me.role === 'admin'), cur = mods.find(x => x[0] === m) ?? mods[0], c: Ctx = { me, act, say, qr, url, go: x => { location.hash = x } }
-  const nav = <><p className="font-neon! px-3 text-[44px] leading-none text-white">Dam’oui</p><nav className="mt-5 space-y-0.5" aria-label="Modules">{mods.map(([k, l]) => <a key={k} href={'#' + k} onClick={() => setMenu(false)} aria-current={k === cur[0] ? 'page' : undefined} className="flex min-h-11 items-center rounded-xl px-3 font-medium text-white/80 hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-bold aria-[current=page]:text-ink">{l}</a>)}</nav>
+  const nav = <><p className="px-3 text-linen"><Sign className="h-[60px]" width={24} /><span className="sr-only">Dam’Oui</span></p><nav className="mt-5 space-y-0.5" aria-label="Modules">{mods.map(([k, l]) => <a key={k} href={'#' + k} onClick={() => setMenu(false)} aria-current={k === cur[0] ? 'page' : undefined} className="flex min-h-11 items-center rounded-xl px-3 font-medium text-white/80 hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-bold aria-[current=page]:text-ink">{l}</a>)}</nav>
     <div className="mt-6 space-y-0.5 border-t border-white/15 pt-4">{[['/salle', 'Écran salle'], ['/cuisine', 'Écran cuisine'], ['/', 'Voir le site']].map(([h, l]) => <a key={h} href={h} target="_blank" className="flex min-h-11 items-center rounded-xl px-3 text-white/80 hover:bg-white/10">{l}</a>)}<button onClick={signOut} className="flex min-h-11 w-full items-center rounded-xl px-3 text-left text-white/80 hover:bg-white/10">Se déconnecter ({me.name})</button></div></>
   return (
     <div className="lg:grid lg:min-h-svh lg:grid-cols-[256px_1fr]">

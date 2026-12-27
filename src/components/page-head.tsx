@@ -1,4 +1,12 @@
-import { Ivy } from './ivy'
+import { Words } from './motion'
+/** En-tête des pages : le lierre de la salle descend du plafond, dans la lumière d'une lampe. */
 export function PageHead({ title, children, ivy = true }: { title: string; children?: React.ReactNode; ivy?: boolean }) {
-  return <div className="relative">{ivy && <><Ivy seed={11} length={230} className="absolute -top-[72px] right-[3%] hidden w-[80px] md:block" /><Ivy seed={4} length={150} className="absolute -top-[72px] right-[12%] hidden w-[74px] md:block" /></>}<h1 className="max-w-[15ch] text-[clamp(42px,7vw,92px)]">{title}</h1>{children && <div className="mt-5 max-w-[58ch] text-[18px] text-ink-soft">{children}</div>}</div>
+  return (
+    <div className="relative">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {ivy && <img src="/scene/lierre.webp" alt="" width={1200} height={420} className="ivy-sway pointer-events-none absolute -top-[120px] right-[-40px] hidden w-[min(36vw,480px)] max-w-none [mask-image:linear-gradient(90deg,transparent,#000_22%)] md:block" />}
+      <h1 className="relative max-w-[15ch] text-[clamp(44px,7vw,96px)]"><Words text={title} /></h1>
+      {children && <div className="relative mt-5 max-w-[58ch] text-[18px] text-ink-soft">{children}</div>}
+    </div>
+  )
 }

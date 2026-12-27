@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import type { Lang } from '@/lib/types'
 import { href, tr } from '@/lib/i18n'
+import { Sign } from './sign'
 
 export const Icon = ({ d, size = 22 }: { d: string; size?: number }) => <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 export const I = {
@@ -12,18 +13,18 @@ export const I = {
 }
 
 export function DemoBar({ lang }: { lang: Lang }) {
-  return <p className="no-print bg-ink px-4 py-2 text-center text-[13px] leading-snug text-white">{tr(lang)('Maquette non officielle : carte, prix et horaires à confirmer. Aucune commande n’est préparée.', 'Unofficial demo: menu, prices and hours to be confirmed. No order is actually prepared.')}</p>
+  return <p className="no-print bg-walnut px-4 py-2 text-center text-[13px] leading-snug text-linen">{tr(lang)('Maquette non officielle : carte, prix et horaires à confirmer. Aucune commande n’est préparée.', 'Unofficial demo: menu, prices and hours to be confirmed. No order is actually prepared.')}</p>
 }
 export function Header({ lang, over = false }: { lang: Lang; over?: boolean }) {
   const t = tr(lang), path = usePathname(), [scrolled, set] = useState(false)
   const bare = path.replace(/^\/(en|fr)(?=\/|$)/, '') || '/', home = bare === '/'
-  useEffect(() => { const f = () => set(scrollY > innerHeight * .55); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
+  useEffect(() => { const f = () => set(scrollY > innerHeight * 2.4); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   const light = home && !scrolled
   const nav = [['/carte', t('La carte', 'Menu')], ['/commander', t('À emporter', 'Takeaway')], ['/groupes', t('Groupes', 'Groups')], [home ? '#infos' : '/#infos', t('Infos', 'Visit')]]
   return (
-    <header className={`no-print sticky top-0 z-40 -mb-[72px] h-[72px] transition-colors duration-500 ${light ? 'text-white' : 'bg-plaster/90 text-ink backdrop-blur-md'}`}>
+    <header className={`no-print sticky top-0 z-40 -mb-[72px] h-[72px] transition-colors duration-500 ${light ? 'text-linen' : 'bg-plaster/90 text-ink backdrop-blur-md'}`}>
       <div className="wrap flex h-full items-center justify-between gap-6">
-        <Link href={href(lang, '/')} aria-label="Dam’Oui, accueil" className={`font-neon text-[38px] leading-none transition-opacity duration-500 ${light ? 'pointer-events-none opacity-0' : 'text-neon'}`} tabIndex={light ? -1 : 0}>Dam’oui</Link>
+        <Link href={href(lang, '/')} aria-label="Dam’Oui, accueil" className={`transition-opacity duration-700 ${light ? 'pointer-events-none opacity-0' : 'text-[#c8321a]'}`} tabIndex={light ? -1 : 0}><Sign className="h-[52px]" width={26} /></Link>
         <nav className="flex items-center gap-7 text-[16px] font-medium" aria-label={t('Navigation principale', 'Main navigation')}>
           {nav.map(([h, l]) => <Link key={h} href={h.startsWith('#') ? h : href(lang, h)} className="hidden underline-offset-8 hover:underline md:block">{l}</Link>)}
           <Link href={lang === 'fr' ? '/en' + (home ? '' : bare) : bare} hrefLang={lang === 'fr' ? 'en' : 'fr'} className="grid min-h-11 place-items-center px-1 underline-offset-8 hover:underline"><span className="sr-only">{lang === 'fr' ? 'English version' : 'Version française'}</span><span aria-hidden>{lang === 'fr' ? 'EN' : 'FR'}</span></Link>
@@ -38,8 +39,8 @@ export function MobileBar({ lang, phone }: { lang: Lang; phone: string }) {
   const items = [[href(lang, '/carte'), t('Carte', 'Menu'), I.menu], [href(lang, '/reserver'), t('Réserver', 'Book'), I.cal], [href(lang, '/commander'), t('Commander', 'Order'), I.bag], ['tel:' + phone.replace(/\s/g, ''), t('Appeler', 'Call'), I.phone]]
   if (/\/(commander|commande|reservation)/.test(path)) return null
   return (
-    <nav aria-label={t('Accès rapides', 'Quick access')} className="no-print fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[22px] bg-ink/95 text-white shadow-2xl shadow-ink/40 backdrop-blur md:hidden">
-      {items.map(([h, l, d]) => <a key={l} href={h} aria-current={path.endsWith(h) ? 'page' : undefined} className="flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[13px] font-medium aria-[current=page]:text-[#ff9a8f]"><Icon d={d} />{l}</a>)}
+    <nav aria-label={t('Accès rapides', 'Quick access')} className="no-print fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[22px] bg-walnut/92 text-linen shadow-2xl shadow-walnut/50 backdrop-blur-lg md:hidden">
+      {items.map(([h, l, d]) => <a key={l} href={h} aria-current={path.endsWith(h) ? 'page' : undefined} className="flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[13px] font-medium aria-[current=page]:text-brass-lit"><Icon d={d} />{l}</a>)}
     </nav>
   )
 }

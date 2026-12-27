@@ -16,8 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.0",
-    "@fontsource/sacramento": "^6.0.0",
-    "@fontsource/young-serif": "^6.0.0",
+    "@fontsource/marcellus": "^6.0.0",
     "@supabase/realtime-js": "^2.121.0",
     "@vercel/schedules": "^0.1.0",
     "exceljs": "^4.4.0",

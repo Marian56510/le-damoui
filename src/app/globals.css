@@ -1,61 +1,77 @@
 @import 'tailwindcss';
-@import '@fontsource/young-serif/latin-400.css';
-@import '@fontsource/sacramento/latin-400.css';
+@import '@fontsource/marcellus/latin-400.css';
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 
 @theme {
-  --color-plaster: #ece3dc;
-  --color-plaster-deep: #ddd0c5;
-  --color-paper: #faf7f4;
-  --color-ink: #17221c;
-  --color-ink-soft: #4d5a51;
-  --color-ivy: #2c4735;
-  --color-moss: #a9bba4;
-  --color-neon: #d92c1f;
-  --color-neon-lit: #ff4a3a;
+  --color-plaster: #f0e4d7;
+  --color-plaster-deep: #e2cfbb;
+  --color-linen: #f8efe4;
+  --color-paper: #fbf6f0;
+  --color-ink: #2b1d14;
+  --color-ink-soft: #6a5342;
+  --color-walnut: #24160d;
+  --color-ivy: #44522f;
+  --color-moss: #a9b48f;
+  --color-brass: #cf9a58;
+  --color-brass-lit: #ebbd7c;
+  --color-neon: #a43a1c;
+  --color-sign: #ff3a1f;
   --color-amber: #8f4b17;
-  --font-display: 'Young Serif', Georgia, serif;
-  --font-neon: 'Sacramento', cursive;
+  --font-display: 'Marcellus', Georgia, serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --ease-soft: cubic-bezier(.22, .8, .24, 1);
 }
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
   body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; font-size: 17px; line-height: 1.55 }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.04; text-wrap: balance; letter-spacing: -.012em }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; text-wrap: balance; letter-spacing: -.015em }
   p { text-wrap: pretty }
   button, [role=button], summary, label:has(input) { cursor: pointer }
   button:disabled { cursor: not-allowed }
-  :focus-visible { outline: 3px solid var(--color-neon); outline-offset: 3px; border-radius: 6px }
-  ::selection { background: var(--color-neon); color: #fff }
+  :focus-visible { outline: 3px solid var(--color-brass); outline-offset: 3px; border-radius: 6px }
+  ::selection { background: var(--color-brass); color: var(--color-walnut) }
   input, select, textarea { font: inherit; color: inherit }
 }
 @layer components {
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold whitespace-nowrap select-none; transition: background-color .25s, color .25s, transform .25s var(--ease-soft), box-shadow .25s }
   .btn:active { transform: scale(.97) }
   .btn:disabled { opacity: .5 }
-  .btn-red { background: var(--color-neon); color: #fff }
-  .btn-red:hover:not(:disabled) { background: #b92116; box-shadow: 0 8px 30px -8px rgb(217 44 31 / .7) }
+  /* Bouton principal : la couleur de la lampe allumée */
+  .btn-red { background: var(--color-brass); color: var(--color-walnut) }
+  .btn-red:hover:not(:disabled) { background: var(--color-brass-lit); box-shadow: 0 10px 40px -6px rgb(235 170 90 / .75) }
+  .btn-ghost { color: var(--color-linen); box-shadow: inset 0 0 0 1.5px rgb(248 239 228 / .65) } .btn-ghost:hover { background: var(--color-linen); color: var(--color-walnut) }
   .btn-ink { background: var(--color-ink); color: #fff } .btn-ink:hover:not(:disabled) { background: var(--color-ivy) }
   .btn-line { box-shadow: inset 0 0 0 1.5px currentColor } .btn-line:hover:not(:disabled) { background: var(--color-ink); color: #fff; box-shadow: inset 0 0 0 1.5px var(--color-ink) }
   .field { @apply block w-full rounded-xl border border-ink/25 bg-white px-4 py-3 text-[16px]; transition: border-color .2s, box-shadow .2s }
-  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(23 34 28 / .14) }
+  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(43 29 20 / .14) }
   .wrap { @apply mx-auto w-full max-w-[1240px] px-5 md:px-10 }
   .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px } .link:hover { text-decoration-thickness: 2px }
   .arch { border-radius: 999px 999px 0 0 }
   .num { font-variant-numeric: tabular-nums }
 }
-/* Enduit à la chaux : grain très léger, sans image */
-.lime { background-color: var(--color-plaster); background-image: radial-gradient(120% 60% at 12% 0%, rgb(255 255 255 / .55), transparent 60%), radial-gradient(90% 50% at 95% 40%, rgb(205 184 168 / .35), transparent 65%) }
-.dusk { background: linear-gradient(180deg, #7f97bd 0%, #b3b6c9 34%, #eab9a4 66%, #f2cdb0 82%, var(--color-plaster) 100%) }
-.halo { box-shadow: 0 0 0 5px #fff6e6, 0 0 26px 8px rgb(255 226 170 / .95), 0 0 90px 24px rgb(255 205 130 / .5) }
-.neon { font-family: var(--font-neon); color: #fff1ee; line-height: 1; text-shadow: 0 0 2px #ff8d80, 0 0 9px #ff4a3a, 0 0 22px #ff2d1c, 0 0 52px rgb(255 40 20 / .75) }
-.neon-on { animation: spark 1.5s linear both }
-@keyframes spark { 0%, 12% { opacity: .12 } 13% { opacity: .95 } 16% { opacity: .2 } 27% { opacity: .2 } 28% { opacity: 1 } 31% { opacity: .35 } 40% { opacity: .4 } 42%, 100% { opacity: 1 } }
-.sway { transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate }
-@keyframes sway { from { transform: rotate(-1.6deg) } to { transform: rotate(1.8deg) } }
+/* Enduit à la chaux, éclairé par une lampe */
+.lime { background-color: var(--color-plaster); background-image: radial-gradient(70% 520px at 78% 0, rgb(255 214 158 / .55), transparent 70%), radial-gradient(60% 700px at 0 60%, rgb(214 184 154 / .32), transparent 70%) }
+.dusk { background: radial-gradient(90% 60% at 80% 100%, #f6c58d, transparent 70%), linear-gradient(180deg, var(--color-plaster) 0%, #f0d6b8 60%, #e8b98a 100%) }
+.halo { box-shadow: 0 0 0 5px #fff3dc, 0 0 26px 8px rgb(255 214 150 / .95), 0 0 100px 26px rgb(255 190 110 / .5) }
+/* L'enseigne : tracé, puis lumière */
+.sign-lit { color: #ff5a3d; overflow: visible; filter: drop-shadow(0 0 3px rgb(255 70 40 / .9)) drop-shadow(0 0 16px rgb(255 50 25 / .75)) drop-shadow(0 0 44px rgb(255 50 25 / .45)) }
+.sign-draw { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; animation: draw .5s cubic-bezier(.5, .1, .4, 1) forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+/* Les lampes s'allument en hésitant */
+.lights-up { animation: lights 2.3s linear 1s both; pointer-events: none }
+@keyframes lights { 0% { opacity: 1 } 8% { opacity: .35 } 13% { opacity: .95 } 30% { opacity: .9 } 34% { opacity: .2 } 40% { opacity: .7 } 100% { opacity: 0 } }
+.hero-in { animation: hero-in 1.2s var(--ease-soft) both }
+@keyframes hero-in { from { opacity: 0; transform: translateY(24px) } }
+.stage { width: max(100vw, 177.78svh); height: max(100svh, 56.25vw) }
+@media (max-aspect-ratio: 1/1) { .stage { width: max(100vw, 50svh); height: max(100svh, 200vw) } }
+.lamp-hang { transform-origin: 64% -40%; animation: hang 7s ease-in-out infinite alternate }
+@media (max-aspect-ratio: 1/1) { .lamp-hang { transform-origin: 40% 0 } }
+.lamp-sway { transform-origin: 50% -60%; animation: hang 8s ease-in-out infinite alternate }
+@keyframes hang { from { transform: rotate(-.7deg) } to { transform: rotate(.7deg) } }
+.ivy-sway { transform-origin: 60% 0; animation: ivy 9s ease-in-out infinite alternate }
+@keyframes ivy { from { transform: skewX(-.7deg) } to { transform: skewX(.8deg) scaleY(1.008) } }
 .rail { scrollbar-width: none } .rail::-webkit-scrollbar { display: none }
-dialog::backdrop { background: rgb(15 22 18 / .6); backdrop-filter: blur(3px) }
+dialog::backdrop { background: rgb(36 22 13 / .62); backdrop-filter: blur(3px) }
 dialog[open] { animation: rise .35s var(--ease-soft) }
 @keyframes rise { from { transform: translateY(28px); opacity: 0 } }
 @keyframes pulse-soft { 50% { opacity: .55 } }

@@ -3,5 +3,6 @@
   "framework": "nextjs",
   "regions": ["cdg1"],
   "functions": { "src/app/api/taches/route.ts": { "experimentalTriggers": [{ "type": "schedule/v1beta" }] } },
-  "schedules": { "taches": { "schedule": "*/30 * * * *", "timezone": "Europe/Paris", "function": "api/taches" } }
+  "schedules": { "taches": { "schedule": "*/30 * * * *", "timezone": "Europe/Paris", "function": "api/taches" } },
+  "git": { "deploymentEnabled": { "nouvelle-ambiance": false } }
 }
