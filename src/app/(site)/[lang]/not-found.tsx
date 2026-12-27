@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function NF() { return <div className="lime grid min-h-[80svh] place-items-center pt-[72px]"><div className="wrap text-center"><h1 className="text-[clamp(42px,7vw,92px)]">Cette table n’existe pas</h1><p className="mt-5 text-ink-soft">La page a été déplacée ou supprimée.</p><Link href="/" className="btn btn-red mt-8">Revenir à l’accueil</Link></div></div> }
