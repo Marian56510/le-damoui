@@ -37,7 +37,7 @@ export function Shop({ lang, categories, products, min, onsite, online, upsell, 
         {history.length > 0 && <p className="mb-6 text-[16px]">{t('Vos dernières commandes : ', 'Your recent orders: ')}{history.slice(0, 5).map((h, i) => <span key={h.token}>{i > 0 && ', '}<Link className="link font-medium" href={href(lang, '/commande/' + h.token)}>n° {h.number}</Link></span>)}</p>}
         <CatNav cats={cats} lang={lang} />
         {cats.map(c => <section key={c.id} id={'c-' + c.id} className="scroll-mt-[130px] pt-11"><h2 className="text-[clamp(28px,3.6vw,42px)]">{pick(c, 'name', lang)}</h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2">{products.filter(p => p.category_id === c.id).map(p => { const o = off(p); return (
+          <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">{products.filter(p => p.category_id === c.id).map(p => { const o = off(p); return (
             <li key={p.id} className="flex flex-col overflow-hidden rounded-[20px] bg-paper">
               {p.image_url && <div className={`relative aspect-[16/10] ${o ? 'opacity-60 grayscale' : ''}`}><Image src={p.image_url} alt="" fill sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" className="object-cover" /></div>}
               <div className="flex grow flex-col p-5"><h3 className="text-[22px] leading-tight">{pick(p, 'name', lang)}</h3><p className="mt-1.5 text-[16px] text-ink-soft">{pick(p, 'desc', lang)}</p><p className="mt-1.5"><Diet p={p} lang={lang} /></p>

@@ -22,7 +22,7 @@ export function Room({ id, place, label, shade = '', className = '', children, d
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] }), scale = useTransform(scrollYProgress, [0, 1], still ? [1, 1] : [1.16, 1.02])
   const glow = useMotionTemplate`radial-gradient(560px 480px at ${x}% ${y}%, rgb(255 196 120 / .26), transparent 72%)`
   return (
-    <section ref={ref} id={id} aria-labelledby={label} className={`relative isolate bg-walnut text-linen ${className}`} onPointerMove={e => { if (still || e.pointerType !== 'mouse') return; mx.set(e.clientX / innerWidth * 100); my.set(e.clientY / innerHeight * 100) }}>
+    <section ref={ref} id={id} aria-labelledby={label} className={`relative isolate overflow-x-clip bg-walnut text-linen ${className}`} onPointerMove={e => { if (still || e.pointerType !== 'mouse') return; mx.set(e.clientX / innerWidth * 100); my.set(e.clientY / innerHeight * 100) }}>
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="sticky top-0 h-svh overflow-hidden">
           <motion.div style={{ scale }} className="absolute inset-0"><View place={place} /></motion.div>

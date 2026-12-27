@@ -38,14 +38,14 @@ export function MenuView({ lang, categories, products }: { lang: Lang; categorie
       {cats.map(c => (
         <section key={c.id} id={'c-' + c.id} className="scroll-mt-[130px] pt-14" aria-labelledby={'h-' + c.id}>
           <h2 id={'h-' + c.id} className="text-[clamp(32px,4.4vw,54px)]">{pick(c, 'name', lang)}</h2>
-          <ul className="mt-6 grid gap-x-14 md:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-x-14 md:grid-cols-2">
             {list.filter(p => p.category_id === c.id).map(p => {
               const out = live ? live.soldOut.includes(p.id) : !p.available
               return (
-                <li key={p.id} className="flex gap-5 border-b border-ink/15 py-6">
-                  {p.image_url && <div className={`arch relative h-[132px] w-[104px] shrink-0 overflow-hidden bg-plaster-deep ${out ? 'grayscale' : ''}`}><Image src={p.image_url} alt="" fill sizes="110px" className="object-cover" /></div>}
+                <li key={p.id} className="flex gap-3.5 border-b min-[380px]:gap-5 border-ink/15 py-6">
+                  {p.image_url && <div className={`arch relative h-[100px] w-[78px] min-[380px]:h-[132px] min-[380px]:w-[104px] shrink-0 overflow-hidden bg-plaster-deep ${out ? 'grayscale' : ''}`}><Image src={p.image_url} alt="" fill sizes="110px" className="object-cover" /></div>}
                   <div className="min-w-0 grow">
-                    <div className="flex items-baseline gap-3"><h3 className={`text-[22px] leading-tight ${out ? 'text-ink-soft' : ''}`}>{pick(p, 'name', lang)}</h3><span className="dots" /><span className="num shrink-0 text-[18px] font-semibold">{out ? <span className="rounded-full bg-ink px-3 py-1 text-[14px] text-white">{t('Épuisé', 'Sold out')}</span> : euro(p.price_cents, lang)}</span></div>
+                    <div className="flex items-baseline gap-3"><h3 className={`min-w-0 text-[20px] leading-tight break-words min-[380px]:text-[22px] ${out ? 'text-ink-soft' : ''}`}>{pick(p, 'name', lang)}</h3><span className="dots max-[379px]:hidden" /><span className="num ml-auto shrink-0 text-[18px] font-semibold">{out ? <span className="rounded-full bg-ink px-3 py-1 text-[14px] text-white">{t('Épuisé', 'Sold out')}</span> : euro(p.price_cents, lang)}</span></div>
                     <p className="mt-1.5 text-[16px] text-ink-soft">{pick(p, 'desc', lang)}</p>
                     <p className="mt-2 flex flex-wrap gap-x-4 text-[14px]">{p.daily && <span className="font-semibold text-neon">{t('Plat du jour', 'Dish of the day')}</span>}{p.suggestion && <span className="font-semibold text-neon">{t('Suggestion du chef', 'Chef’s suggestion')}</span>}<Diet p={p} lang={lang} /></p>
                     {p.groups.length > 0 && <details className="mt-2 text-[15px]"><summary className="link min-h-6 font-medium">{t('Choix et suppléments', 'Choices and extras')}</summary>{p.groups.map(g => <p key={g.id} className="mt-1.5 text-ink-soft"><span className="font-medium text-ink">{pick(g, 'name', lang)} : </span>{g.options.map(o => pick(o, 'name', lang) + (o.price_cents ? ` (+ ${euro(o.price_cents, lang)})` : '')).join(', ')}</p>)}</details>}
