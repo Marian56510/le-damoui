@@ -31,7 +31,7 @@ export function Shop({ lang, categories, products, min, onsite, online, upsell, 
   const cats = categories.filter(c => products.some(p => p.category_id === c.id)), closed = live && !live.open
   const checkout = { lang, cart, byId, unit, total, setQty, off, live, min, onsite, online, add, phone, extras: upsell ? products.filter(p => p.upsell && !p.groups.length && !off(p) && !cart.some(l => l.product_id === p.id)).slice(0, 3) : [], clear: () => setCart([]) }
   return (
-    <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div>
         {closed && <p role="status" className="mb-6 rounded-2xl bg-ink p-5 text-white">{live.paused ? t('Les commandes en ligne sont en pause pendant le service. Réessayez dans quelques minutes ou appelez-nous au ', 'Online orders are paused during service. Try again in a few minutes or call us on ') : t('La vente à emporter est fermée pour le moment. Appelez-nous au ', 'Takeaway is closed right now. Call us on ')}<a className="underline" href={'tel:' + phone.replace(/\s/g, '')}>{phone}</a>.</p>}
         {history.length > 0 && <p className="mb-6 text-[16px]">{t('Vos dernières commandes : ', 'Your recent orders: ')}{history.slice(0, 5).map((h, i) => <span key={h.token}>{i > 0 && ', '}<Link className="link font-medium" href={href(lang, '/commande/' + h.token)}>n° {h.number}</Link></span>)}</p>}

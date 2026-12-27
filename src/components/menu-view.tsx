@@ -26,14 +26,14 @@ export function CatNav({ cats, lang }: { cats: Category[]; lang: Lang }) {
   const [on, set] = useState(cats[0]?.id)
   useEffect(() => { const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && set(Number(e.target.id.slice(2)))), { rootMargin: '-25% 0px -65% 0px' }); cats.forEach(c => { const el = document.getElementById('c-' + c.id); if (el) o.observe(el) }); return () => o.disconnect() }, [cats])
   useEffect(() => { document.getElementById('n-' + on)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }) }, [on])
-  return <nav aria-label={tr(lang)('Catégories', 'Categories')} className="rail sticky top-[72px] z-30 -mx-5 flex gap-7 overflow-x-auto border-b border-ink/20 bg-plaster/95 px-5 backdrop-blur md:mx-0 md:px-0">{cats.map(c => <a key={c.id} id={'n-' + c.id} href={'#c-' + c.id} aria-current={on === c.id || undefined} className="shrink-0 border-b-[3px] border-transparent py-3.5 font-medium text-ink-soft transition-colors aria-[current]:border-neon aria-[current]:text-ink">{pick(c, 'name', lang)}</a>)}</nav>
+  return <nav aria-label={tr(lang)('Catégories', 'Categories')} className="rail sticky top-[72px] z-30 -mx-5 flex gap-7 overflow-x-auto border-b border-ink/20 bg-[#f5e9da]/75 px-5 backdrop-blur-xl md:mx-0 md:px-0">{cats.map(c => <a key={c.id} id={'n-' + c.id} href={'#c-' + c.id} aria-current={on === c.id || undefined} className="shrink-0 border-b-[3px] border-transparent py-3.5 font-medium text-ink-soft transition-colors aria-[current]:border-neon aria-[current]:text-ink">{pick(c, 'name', lang)}</a>)}</nav>
 }
 export function MenuView({ lang, categories, products }: { lang: Lang; categories: Category[]; products: Product[] }) {
   const t = tr(lang), live = useLive(), [f, set] = useState<F>('all')
   const list = products.filter(p => p.dine_in && (f === 'all' || p[f])), cats = categories.filter(c => list.some(p => p.category_id === c.id))
   return (
     <>
-      <div className="mt-8 mb-8 flex flex-wrap items-center justify-between gap-4"><Filters lang={lang} value={f} set={set} /><Link href={href(lang, '/commander')} className="btn btn-ink">{t('Commander à emporter', 'Order takeaway')}</Link></div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4"><Filters lang={lang} value={f} set={set} /><Link href={href(lang, '/commander')} className="btn btn-ink">{t('Commander à emporter', 'Order takeaway')}</Link></div>
       <CatNav cats={cats} lang={lang} />
       {cats.map(c => (
         <section key={c.id} id={'c-' + c.id} className="scroll-mt-[130px] pt-14" aria-labelledby={'h-' + c.id}>
@@ -45,7 +45,7 @@ export function MenuView({ lang, categories, products }: { lang: Lang; categorie
                 <li key={p.id} className="flex gap-5 border-b border-ink/15 py-6">
                   {p.image_url && <div className={`arch relative h-[132px] w-[104px] shrink-0 overflow-hidden bg-plaster-deep ${out ? 'grayscale' : ''}`}><Image src={p.image_url} alt="" fill sizes="110px" className="object-cover" /></div>}
                   <div className="min-w-0 grow">
-                    <div className="flex items-baseline justify-between gap-4"><h3 className={`text-[22px] leading-tight ${out ? 'text-ink-soft' : ''}`}>{pick(p, 'name', lang)}</h3><span className="num shrink-0 text-[18px] font-semibold">{out ? <span className="rounded-full bg-ink px-3 py-1 text-[14px] text-white">{t('Épuisé', 'Sold out')}</span> : euro(p.price_cents, lang)}</span></div>
+                    <div className="flex items-baseline gap-3"><h3 className={`text-[22px] leading-tight ${out ? 'text-ink-soft' : ''}`}>{pick(p, 'name', lang)}</h3><span className="dots" /><span className="num shrink-0 text-[18px] font-semibold">{out ? <span className="rounded-full bg-ink px-3 py-1 text-[14px] text-white">{t('Épuisé', 'Sold out')}</span> : euro(p.price_cents, lang)}</span></div>
                     <p className="mt-1.5 text-[16px] text-ink-soft">{pick(p, 'desc', lang)}</p>
                     <p className="mt-2 flex flex-wrap gap-x-4 text-[14px]">{p.daily && <span className="font-semibold text-neon">{t('Plat du jour', 'Dish of the day')}</span>}{p.suggestion && <span className="font-semibold text-neon">{t('Suggestion du chef', 'Chef’s suggestion')}</span>}<Diet p={p} lang={lang} /></p>
                     {p.groups.length > 0 && <details className="mt-2 text-[15px]"><summary className="link min-h-6 font-medium">{t('Choix et suppléments', 'Choices and extras')}</summary>{p.groups.map(g => <p key={g.id} className="mt-1.5 text-ink-soft"><span className="font-medium text-ink">{pick(g, 'name', lang)} : </span>{g.options.map(o => pick(o, 'name', lang) + (o.price_cents ? ` (+ ${euro(o.price_cents, lang)})` : '')).join(', ')}</p>)}</details>}

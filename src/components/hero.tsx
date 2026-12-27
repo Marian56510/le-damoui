@@ -2,7 +2,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { useStill } from './use-still'
 import type { Lang } from '@/lib/types'
 import { href, tr } from '@/lib/i18n'
 import { Sign } from './sign'
@@ -21,7 +22,7 @@ function Layer({ name, className = '', eager = false }: { name: string; classNam
 }
 /** La salle au crépuscule : l'enseigne se trace, les lampes s'allument, puis le défilement avance vers la niche de pierre. */
 export function Hero({ lang, image, tagline, story }: { lang: Lang; image: string; tagline: string; story: string }) {
-  const t = tr(lang), ref = useRef<HTMLElement>(null), still = !!useReducedMotion(), scene = image === SCENE
+  const t = tr(lang), ref = useRef<HTMLElement>(null), still = useStill(), scene = image === SCENE
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] }), p = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: .4 })
   const mx = useMotionValue(0), my = useMotionValue(0), x = useSpring(mx, soft), y = useSpring(my, soft)
   useEffect(() => {
@@ -34,6 +35,7 @@ export function Hero({ lang, image, tagline, story }: { lang: Lang; image: strin
   const lamp = useTransform(p, [0, .8], [1.02, 2.3]), lampY = useTransform(p, [0, .8], ['0%', '-95%']), table = useTransform(p, [0, .8], [1.04, 1.7]), tableY = useTransform(p, [0, .7], ['0%', '55%'])
   const out = useTransform(p, [0, .3], [1, 0]), lift = useTransform(p, [0, .34], [0, -80]), into = useTransform(p, [.5, .76], [0, 1]), rise = useTransform(p, [.5, .8], [60, 0])
   const click = useTransform(p, v => (v > .22 ? 'none' : 'auto')), click2 = useTransform(p, v => (v > .6 ? 'auto' : 'none'))
+  const night = useTransform(p, [.6, 1], [0, 1])
   const o = 'origin-[70%_56%] portrait:origin-[69%_56%]'
   return (
     <section ref={ref} className={`relative bg-walnut text-linen ${still ? '' : 'h-[260svh]'}`}>
@@ -48,6 +50,7 @@ export function Hero({ lang, image, tagline, story }: { lang: Lang; image: strin
           </div>
         ) : <motion.div style={{ scale: bg }} className="absolute inset-0"><Image src={image} alt="" fill priority sizes="100vw" quality={80} className="object-cover" /></motion.div>}
         <div aria-hidden className="absolute inset-0 landscape:bg-[linear-gradient(90deg,rgb(32_18_9/.80)_0%,rgb(32_18_9/.58)_30%,rgb(32_18_9/.10)_60%,transparent_75%)] portrait:bg-[linear-gradient(0deg,rgb(32_18_9/.94)_0%,rgb(32_18_9/.84)_42%,rgb(32_18_9/.42)_62%,transparent_80%)]" />
+        {!still && <motion.div aria-hidden style={{ opacity: night }} className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-walnut to-transparent" />}
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-walnut/75 to-transparent" />
         <motion.div style={{ opacity: out, y: lift, pointerEvents: click }} className="absolute inset-0 flex items-end pb-[calc(160px+env(safe-area-inset-bottom))] md:items-center md:pt-10 md:pb-0">
           <div className="wrap">

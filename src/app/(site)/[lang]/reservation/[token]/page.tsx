@@ -1,3 +1,4 @@
+import { RoomPage } from '@/components/page-head'
 import { notFound } from 'next/navigation'
 import { sql } from '@/lib/db'
 import type { Lang } from '@/lib/types'
@@ -9,5 +10,5 @@ export const dynamic = 'force-dynamic'
 export default async function Page({ params }: { params: Promise<{ lang: string; token: string }> }) {
   const { lang, token } = await params, [r] = await sql`select * from reservations where token = ${token}`
   if (!r) notFound()
-  return <div className="lime min-h-svh pt-[130px] pb-28"><div className="wrap"><ManageBooking lang={lang as Lang} token={token} book={await bookProps(lang as Lang)} resa={{ date: dayOf(r.starts_at), time: timeOf(r.starts_at), party: r.party, area: r.area_pref, status: r.status, ref: r.ref, name: r.name, nice: longDate(r.starts_at, lang), past: +r.starts_at < Date.now() }} /></div></div>
+  return <RoomPage place="terrasse"><ManageBooking lang={lang as Lang} token={token} book={await bookProps(lang as Lang)} resa={{ date: dayOf(r.starts_at), time: timeOf(r.starts_at), party: r.party, area: r.area_pref, status: r.status, ref: r.ref, name: r.name, nice: longDate(r.starts_at, lang), past: +r.starts_at < Date.now() }} /></RoomPage>
 }

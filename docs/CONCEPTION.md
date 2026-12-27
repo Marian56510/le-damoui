@@ -6,6 +6,8 @@ Le site part du lieu réel : suspension en fibres tressées, lierre qui tombe du
 
 - **Décor** : une salle recréée en 3D (Blender), avec notre propre composition. Elle est inspirée du restaurant et n'en est pas une photo. Ses sources sont dans `docs/decor/`, les calques dans `public/scene/`.
 - **Entrée** : la salle est au crépuscule, l'enseigne se trace, les lampes s'allument, puis le défilement avance vers la niche.
+- **Une visite de la salle** : chaque section est un endroit du même lieu (`src/components/room.tsx`). Les spécialités sont dans la niche de pierre, l'ardoise est une carte qui s'ouvre sur la table, le lieu se découvre sous la suspension, la galerie longe la banquette, les avis se lisent dans le miroir en laiton, les infos donnent sur la terrasse au couchant, et le pied de page éteint les lampes.
+- **Pages intérieures** (`src/components/page-head.tsx`) : on entre par un endroit de la salle, puis le contenu est posé sur la table comme une feuille de papier épais.
 - **Couleurs** : enduit `#f0e4d7`, noyer `#24160d`, laiton `#cf9a58` pour les actions, rouge `#ff5a3d` réservé à l'enseigne.
 - **Typographies** : Marcellus pour les titres, Hanken Grotesk pour le texte.
 - **Enseigne** : retracée au trait d'après le néon de la salle (`src/components/sign.tsx`).

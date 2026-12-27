@@ -18,13 +18,13 @@ export function DemoBar({ lang }: { lang: Lang }) {
 export function Header({ lang, over = false }: { lang: Lang; over?: boolean }) {
   const t = tr(lang), path = usePathname(), [scrolled, set] = useState(false)
   const bare = path.replace(/^\/(en|fr)(?=\/|$)/, '') || '/', home = bare === '/'
-  useEffect(() => { const f = () => set(scrollY > innerHeight * 2.4); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
-  const light = home && !scrolled
+  useEffect(() => { const f = () => set(scrollY > (home ? innerHeight * 2.4 : 90)); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [home])
+  const light = !scrolled, hide = home && light
   const nav = [['/carte', t('La carte', 'Menu')], ['/commander', t('À emporter', 'Takeaway')], ['/groupes', t('Groupes', 'Groups')], [home ? '#infos' : '/#infos', t('Infos', 'Visit')]]
   return (
-    <header className={`no-print sticky top-0 z-40 -mb-[72px] h-[72px] transition-colors duration-500 ${light ? 'text-linen' : 'bg-plaster/90 text-ink backdrop-blur-md'}`}>
+    <header className={`no-print sticky top-0 z-40 -mb-[72px] text-linen h-[72px] transition-colors duration-500 ${light ? '' : 'bg-walnut/82 backdrop-blur-md'}`}>
       <div className="wrap flex h-full items-center justify-between gap-6">
-        <Link href={href(lang, '/')} aria-label="Dam’Oui, accueil" className={`transition-opacity duration-700 ${light ? 'pointer-events-none opacity-0' : 'text-[#c8321a]'}`} tabIndex={light ? -1 : 0}><Sign className="h-[52px]" width={26} /></Link>
+        <Link href={href(lang, '/')} aria-label="Dam’Oui, accueil" className={`transition-opacity duration-700 ${hide ? 'pointer-events-none opacity-0' : 'text-[#ff6a4a]'}`} tabIndex={hide ? -1 : 0}><Sign className="h-[52px]" width={26} /></Link>
         <nav className="flex items-center gap-7 text-[16px] font-medium" aria-label={t('Navigation principale', 'Main navigation')}>
           {nav.map(([h, l]) => <Link key={h} href={h.startsWith('#') ? h : href(lang, h)} className="hidden underline-offset-8 hover:underline md:block">{l}</Link>)}
           <Link href={lang === 'fr' ? '/en' + (home ? '' : bare) : bare} hrefLang={lang === 'fr' ? 'en' : 'fr'} className="grid min-h-11 place-items-center px-1 underline-offset-8 hover:underline"><span className="sr-only">{lang === 'fr' ? 'English version' : 'Version française'}</span><span aria-hidden>{lang === 'fr' ? 'EN' : 'FR'}</span></Link>

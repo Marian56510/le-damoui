@@ -38,7 +38,7 @@ export function BookingForm(p: BookProps) {
   useEffect(() => { if (time && d && !slot) setTime(''); if (area && slot && !slot[area]) setArea(null) }, [d]) // eslint-disable-line
   const nice = date && new Date(date + 'T12:00Z').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16">
       <div className="space-y-6">
         <fieldset><legend className="text-[22px]" style={{ fontFamily: 'var(--font-display)' }}>{t('Combien serez-vous ?', 'How many guests?')}</legend><div className="num mt-3 grid grid-cols-4 gap-2">{Array.from({ length: max }, (_, i) => i + 1).map(n => <button type="button" key={n} aria-pressed={party === n} onClick={() => setParty(n)} className="min-h-12 rounded-xl border border-ink/25 bg-white text-[18px] font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{n}</button>)}</div><p className="mt-3">{t(`Plus de ${max} ? `, `More than ${max}? `)}<Link className="link font-medium" href={href(lang, '/groupes')}>{t('Demande de groupe', 'Group request')}</Link></p></fieldset>
         <div><p className="mb-3 text-[22px]" style={{ fontFamily: 'var(--font-display)' }}>{t('Quel jour ?', 'Which day?')}</p><Calendar value={date} set={x => { setDate(x); setTime(''); setWait(''); if (innerWidth < 1024) setTimeout(() => next.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80) }} lang={lang} closed={closed} daysAhead={p.daysAhead} /></div>
