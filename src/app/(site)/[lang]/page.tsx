@@ -1,15 +1,18 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { getSettings } from '@/lib/settings'
 import { getMenu } from '@/lib/menu'
 import { sql } from '@/lib/db'
-import { DAYS, href, pick, tr } from '@/lib/i18n'
+import { DAYS, href, isLang, pick, tr } from '@/lib/i18n'
 import type { Lang } from '@/lib/types'
 import { Hero } from '@/components/hero'
 import { Gallery, MapBox, Reviews, Signatures, Slate } from '@/components/home-parts'
 import { today } from '@/lib/time'
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = (await params).lang as Lang, t = tr(lang)
+  const lang = (await params).lang as Lang
+  if (!isLang(lang)) notFound()
+  const t = tr(lang)
   const [s, { products }, reviews, offers] = await Promise.all([getSettings(), getMenu(), sql`select id, author, quote, source, url from reviews where visible order by position, id limit 8`, sql`select id, title_fr, title_en, body_fr, body_en from offers where active and (starts_on is null or starts_on <= ${today()}) and (ends_on is null or ends_on >= ${today()}) order by position, id`])
   const r = s.restaurant, live = products.filter(p => p.available)
   const facts = [t('Terrasse', 'Terrace'), t('Accès fauteuil roulant', 'Wheelchair access'), t('Chaise haute et table à langer', 'High chair and changing table'), t('Jeux pour enfants', 'Children’s games'), t('Menus enfant, végétarien, vegan et sans gluten', 'Children’s, vegetarian, vegan and gluten-free menus'), t('Wi-Fi', 'Wi-Fi')]

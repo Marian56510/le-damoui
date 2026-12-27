@@ -154,5 +154,8 @@ describe('Accès et administration', () => {
     expect((await act('admin', 'demo.clear', { products: false, confirm: 'EFFACER' })).s).toBe(200)
     expect((await sql`select count(*) filter (where demo)::int d, count(*) filter (where not demo)::int n from orders`)[0]).toMatchObject({ d: 0, n })
   })
+  it('une adresse inconnue répond 404, l’icône répond', async () => {
+    for (const [p, code] of [['/favicon.ico', 200], ['/inconnu.php', 404], ['/inconnu', 404]] as const) expect([p, (await call(p)).s]).toEqual([p, code])
+  })
   it('aucune table n’est lisible par l’API publique de Supabase', async () => { expect(await sql`select tablename from pg_tables where schemaname = 'public' and not rowsecurity`).toHaveLength(0) })
 })

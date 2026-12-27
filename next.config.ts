@@ -19,6 +19,7 @@ const config: NextConfig = {
   experimental: { optimisticRouting: false },
   serverExternalPackages: ['exceljs'],
   images: { formats: ['image/avif', 'image/webp'], qualities: [72, 80], localPatterns: [{ pathname: '/photos/**' }, { pathname: '/api/media/**' }] },
+  async rewrites() { return { beforeFiles: ['/favicon.ico', '/favicon.png'].map(source => ({ source, destination: '/icons/site-192.png' })), afterFiles: [], fallback: [] } },
   async headers() {
     return [
       {

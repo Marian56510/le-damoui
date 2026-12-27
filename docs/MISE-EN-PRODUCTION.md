@@ -4,9 +4,7 @@ Le projet se déploie sur Vercel. Chaque déploiement applique d'abord les nouve
 
 ## Déployer
 
-```bash
-vercel deploy --prod
-```
+Le dépôt GitHub est relié au projet Vercel `le-damoui` : chaque envoi sur la branche `main` met le site à jour. Aucune autre action n'est nécessaire.
 
 ## Brancher les services
 
