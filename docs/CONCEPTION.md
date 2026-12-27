@@ -2,13 +2,15 @@
 
 ## Direction artistique
 
-Le site part du lieu réel : une salle claire à l'enduit de chaux, une niche de pierre rétroéclairée, du lierre qui tombe du plafond et le nom en néon rouge.
+Le site part du lieu réel : suspension en fibres tressées, lierre qui tombe du plafond, niche de pierre rétroéclairée, miroir en laiton, bois clair et fleurs séchées.
 
-- **Entrée** : la photo plein écran se resserre au défilement jusqu'à devenir la niche éclairée.
-- **Couleurs** : enduit `#ece3dc`, encre `#17221c`, lierre `#2c4735`, néon `#d92c1f`, ambre `#8f4b17`.
-- **Typographies** : Young Serif pour les titres, Hanken Grotesk pour le texte, Sacramento pour le néon.
-- **Bord de mer** : un dégradé de crépuscule accompagne les horaires et l'accès, sans décor marin convenu.
-- Les animations s'effacent si l'appareil demande moins de mouvement.
+- **Décor** : une salle recréée en 3D (Blender), avec notre propre composition. Elle est inspirée du restaurant et n'en est pas une photo. Ses sources sont dans `docs/decor/`, les calques dans `public/scene/`.
+- **Entrée** : la salle est au crépuscule, l'enseigne se trace, les lampes s'allument, puis le défilement avance vers la niche.
+- **Couleurs** : enduit `#f0e4d7`, noyer `#24160d`, laiton `#cf9a58` pour les actions, rouge `#ff5a3d` réservé à l'enseigne.
+- **Typographies** : Marcellus pour les titres, Hanken Grotesk pour le texte.
+- **Enseigne** : retracée au trait d'après le néon de la salle (`src/components/sign.tsx`).
+- Les animations se réduisent si l'appareil demande moins de mouvement.
+- Choisir une autre « Photo plein écran » dans Contenus du site remplace le décor 3D par cette photo.
 
 Les écrans professionnels suivent une autre logique : police unique, gros boutons, aucune décoration.
 

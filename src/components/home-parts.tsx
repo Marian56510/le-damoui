@@ -94,7 +94,7 @@ export function Reviews({ lang, items }: { lang: Lang; items: { id: number; auth
   return (
     <section className="lime relative overflow-hidden py-28 md:pt-64 md:pb-32" aria-labelledby="avis">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/scene/lierre.webp" alt="" width={1200} height={420} loading="lazy" className="ivy-sway pointer-events-none absolute -top-2 right-[-3%] hidden w-[54%] max-w-[860px] md:block" />
+      <img src="/scene/lierre.webp" alt="" width={1200} height={434} loading="lazy" className="ivy-sway pointer-events-none absolute -top-2 right-[-3%] hidden w-[54%] max-w-[860px] md:block" />
       <div className="wrap relative">
         <h2 id="avis" className="text-[clamp(26px,3vw,38px)]">{t('Ce qu’en disent les clients', 'What guests say')}</h2>
         <div className="mt-8 min-h-[330px] md:min-h-[300px]" aria-live="polite">

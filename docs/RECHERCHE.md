@@ -29,10 +29,10 @@ Les avis affichés sur le site sont cités mot pour mot, avec leur source.
 3. **Carte, prix, allergènes et origines.** Aucune carte officielle trouvée. Les 18 plats sont des exemples, inspirés pour certains de plats cités dans des avis (burger smashé, burrata mangue et avocat, tartare de saumon, brookie). Les allergènes doivent être revus par la cuisine.
 4. **Capacité et plan de salle.** Le plan de 17 tables est un exemple.
 5. **Groupes.** Une source annonce 30 personnes maximum, une autre 30 minimum.
-6. **Logo.** Aucun fichier officiel trouvé. Le nom est composé dans une écriture qui évoque le néon rouge de la salle ; il doit être remplacé par le vrai logo.
+6. **Logo.** Aucun fichier officiel trouvé. L'enseigne du site est retracée d'après une photo du néon de la salle ; il faut l'accord du restaurateur et, si possible, son fichier d'origine.
 7. **Équipe.** Seul le chef est cité publiquement.
 8. **Raison sociale exacte, hébergeur et médiateur** pour les mentions légales.
 
 ## Photographies
 
-Les photos réelles du restaurant publiées par l'office de tourisme sont protégées (crédit Gaelle Lecrecq Photographie). Elles ont servi d'inspiration et **ne sont pas utilisées**. Le site montre des photos Unsplash, signalées comme illustrations. Avant l'ouverture officielle, il faut des photos du restaurant ou l'accord écrit de leur auteur.
+Les photos réelles du restaurant publiées par l'office de tourisme sont protégées (crédit Gaelle Lecrecq Photographie). Elles ont servi d'inspiration et **ne sont pas utilisées**. Le site montre un décor recréé en images de synthèse et des photos Unsplash, signalés comme tels. Avant l'ouverture officielle, il faut des photos du restaurant ou l'accord écrit de leur auteur.

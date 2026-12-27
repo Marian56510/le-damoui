@@ -1,0 +1,10 @@
+import time;exec(open('scene.py').read());O='./rendus/';T0=time.time()
+def log(x):print(x,round(time.time()-T0),flush=True)
+onoff(1.25,1,.45)
+for n,w,h in(('wide',1920,1080),('tall',900,1800)):
+    for k,sh,sp in(('bg',['bg','ivb'],56),('lamp',['lamp'],56),('ivy',['ivy'],40),('table',['table','near'],56)):shot(n,sh,O+f'{n}_{k}.png',w,h,sp,.55);log(n+k)
+shot('wide',['ivy','ivb'],O+'band.png',1920,1080,40,.55);log('band')
+for n in('niche','table','lamp'):shot(n,None,O+f'd_{n}.png',960,1200,56,.55);log(n)
+onoff(0,.0,2.2)
+for n,w,h in(('wide',1280,720),('tall',600,1200)):shot(n,None,O+f'{n}_off.png',w,h,40,.1);log(n+'off')
+print('FINI',flush=True)

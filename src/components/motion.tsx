@@ -40,9 +40,9 @@ export function LampLight({ children, className = '' }: { children: ReactNode; c
       <motion.div aria-hidden style={{ background: glow, opacity: on }} className="absolute inset-0 -z-10" />
       <div aria-hidden className="lamp-sway pointer-events-none absolute -top-[4%] right-[-14%] -z-10 w-[86%] max-w-[760px] md:right-[2%] md:w-[42%]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/scene/lampe.webp" alt="" loading="lazy" width={900} height={620} className="w-full brightness-[.22] saturate-50" />
+        <img src="/scene/lampe.webp" alt="" loading="lazy" width={739} height={506} className="w-full brightness-[.22] saturate-50" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img src="/scene/lampe.webp" alt="" loading="lazy" width={900} height={620} style={{ opacity: on }} className="absolute inset-0 w-full" />
+        <motion.img src="/scene/lampe.webp" alt="" loading="lazy" width={739} height={506} style={{ opacity: on }} className="absolute inset-0 w-full" />
       </div>
       {children}
     </section>

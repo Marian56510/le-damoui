@@ -39,7 +39,7 @@ export function Hero({ lang, image, tagline, story }: { lang: Lang; image: strin
     <section ref={ref} className={`relative bg-walnut text-linen ${still ? '' : 'h-[260svh]'}`}>
       <div className={still ? 'relative h-svh overflow-hidden' : 'sticky top-0 h-svh overflow-hidden'}>
         {scene ? (
-          <div role="img" aria-label={t('Illustration inspirée de la salle : suspension tressée, lierre, niche de pierre éclairée et table dressée', 'Illustration inspired by the room: woven pendant, ivy, lit stone niche and laid table')} className="stage absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 portrait:-translate-y-[58%]">
+          <div role="img" aria-label={t('Illustration inspirée de la salle : suspension tressée, lierre, niche de pierre éclairée et table dressée', 'Illustration inspired by the room: woven pendant, ivy, lit stone niche and laid table')} className="stage absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 portrait:-translate-y-[60%]">
             <motion.div style={{ scale: bg, x: bx, y: by }} className={`absolute inset-0 ${o}`}><Layer name="fond" eager /></motion.div>
             <motion.div style={{ scale: ivy, x: ix, y: ivyY }} className="absolute inset-0 origin-[60%_0%]"><Layer name="lierre" className="ivy-sway" /></motion.div>
             <motion.div style={{ x: lx, y: ly }} className="absolute inset-0"><motion.div style={{ scale: lamp, y: lampY }} className="absolute inset-0 origin-[64%_30%] portrait:origin-[40%_30%]"><Layer name="lampe" className="lamp-hang" /></motion.div></motion.div>
@@ -47,9 +47,9 @@ export function Hero({ lang, image, tagline, story }: { lang: Lang; image: strin
             <Layer name="soir" className="lights-up scale-[1.03]" />
           </div>
         ) : <motion.div style={{ scale: bg }} className="absolute inset-0"><Image src={image} alt="" fill priority sizes="100vw" quality={80} className="object-cover" /></motion.div>}
-        <div aria-hidden className="absolute inset-0 landscape:bg-[linear-gradient(90deg,rgb(32_18_9/.80)_0%,rgb(32_18_9/.58)_30%,rgb(32_18_9/.10)_60%,transparent_75%)] portrait:bg-[linear-gradient(0deg,rgb(32_18_9/.92)_0%,rgb(32_18_9/.80)_38%,rgb(32_18_9/.12)_62%,transparent_75%)]" />
+        <div aria-hidden className="absolute inset-0 landscape:bg-[linear-gradient(90deg,rgb(32_18_9/.80)_0%,rgb(32_18_9/.58)_30%,rgb(32_18_9/.10)_60%,transparent_75%)] portrait:bg-[linear-gradient(0deg,rgb(32_18_9/.94)_0%,rgb(32_18_9/.84)_42%,rgb(32_18_9/.42)_62%,transparent_80%)]" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-walnut/75 to-transparent" />
-        <motion.div style={{ opacity: out, y: lift, pointerEvents: click }} className="absolute inset-0 flex items-end pb-[calc(104px+env(safe-area-inset-bottom))] md:items-center md:pt-10 md:pb-0">
+        <motion.div style={{ opacity: out, y: lift, pointerEvents: click }} className="absolute inset-0 flex items-end pb-[calc(160px+env(safe-area-inset-bottom))] md:items-center md:pt-10 md:pb-0">
           <div className="wrap">
             <h1><span className="sr-only">Dam’Oui, restaurant à Saint-Pierre-Quiberon</span><Sign lit draw delay={.5} className="w-[min(58vw,34svh)] md:w-[min(40vw,70svh,600px)]" /></h1>
             <p className="hero-in mt-4 max-w-[26ch] font-display text-[clamp(21px,2.3vw,34px)] leading-[1.22] md:mt-7" style={{ animationDelay: '2.1s' }}>{tagline}</p>
