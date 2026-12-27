@@ -17,7 +17,8 @@ export async function collectSlots(db: Db = sql, given?: Settings): Promise<Coll
   const taken = await db`select slot_at, count(*)::int n from orders where slot_at >= ${at(t0, '00:00')} and slot_at < ${at(addDays(t0, c.daysAhead + 1), '00:00')} and status <> 'cancelled' and (status <> 'pending_payment' or created_at > now() - interval '35 minutes') group by 1`
   const map = new Map(taken.map(r => [+r.slot_at, r.n as number]))
   const days = Array.from({ length: c.daysAhead + 1 }, (_, i) => addDays(t0, i))
-  const cls = await Promise.all(days.map(d => closuresOn(db, d, 'collect')))
+  const cls: Awaited<ReturnType<typeof closuresOn>>[] = []
+  for (const d of days) cls.push(await closuresOn(db, d, 'collect'))
   days.forEach((day, i) => {
     for (const sv of servicesOn(s, day)) for (let m = mins(sv.open); m <= mins(sv.last); m += c.slotMinutes) {
       const d = at(day, hhmm(m))

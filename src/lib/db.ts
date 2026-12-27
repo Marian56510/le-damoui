@@ -8,6 +8,8 @@ function make() {
   const local = ['localhost', '127.0.0.1'].includes(u.hostname)
   u.search = '' // paramètres propres au pooler Supabase, inconnus du pilote
   return postgres(u.toString(), {
+    // Une seule requête en vol par connexion : le pooler de Supabase (mode transaction) mélange les réponses des requêtes envoyées à la suite.
+    max_pipeline: 1,
     max: local ? 10 : 5, idle_timeout: 20, connect_timeout: 10, prepare: false, ssl: local ? false : 'require',
     types: { bigint: { to: 20, from: [20], parse: (x: string) => Number(x), serialize: (x: number) => String(x) } },
   })

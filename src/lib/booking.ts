@@ -23,11 +23,10 @@ type DayState = { tables: (Table & { kind: string })[]; busy: Busy[]; covers: { 
 
 async function dayState(db: Db, day: string, exclude?: string): Promise<DayState> {
   const from = at(day, '00:00'), to = at(addDays(day, 1), '06:00')
-  const [tables, busy, covers] = await Promise.all([
-    db`select t.*, a.kind from dining_tables t join areas a on a.id = t.area_id where t.active and a.open order by t.seats, t.id`,
-    db`select table_id, lower(period) as f, upper(period) as t from reservation_tables where period && tstzrange(${from}, ${to}) ${exclude ? db`and reservation_id <> ${exclude}` : db``}`,
-    db`select starts_at, party from reservations where starts_at >= ${from} and starts_at < ${to} and status not in ('cancelled','no_show') and (status <> 'awaiting_deposit' or created_at > now() - interval '35 minutes') ${exclude ? db`and id <> ${exclude}` : db``}`,
-  ])
+  // Une requête après l'autre : dans une transaction, le pooler de Supabase ne supporte pas les envois simultanés.
+  const tables = await db`select t.*, a.kind from dining_tables t join areas a on a.id = t.area_id where t.active and a.open order by t.seats, t.id`
+  const busy = await db`select table_id, lower(period) as f, upper(period) as t from reservation_tables where period && tstzrange(${from}, ${to}) ${exclude ? db`and reservation_id <> ${exclude}` : db``}`
+  const covers = await db`select starts_at, party from reservations where starts_at >= ${from} and starts_at < ${to} and status not in ('cancelled','no_show') and (status <> 'awaiting_deposit' or created_at > now() - interval '35 minutes') ${exclude ? db`and id <> ${exclude}` : db``}`
   return {
     tables: tables as unknown as DayState['tables'],
     busy: busy.map(b => ({ table_id: b.table_id, from: +b.f, to: +b.t })),
@@ -68,7 +67,7 @@ export async function availability(day: string, party: number, opts: { staff?: b
   if (!opts.staff && (!r.enabled || day < today() || day > last || party > r.maxOnlineParty)) return { slots: [], closed: !r.enabled ? 'disabled' : party > r.maxOnlineParty ? 'party' : 'range', hasTerrace: false }
   const services = servicesOn(s, day)
   if (!services.length) return { slots: [], closed: 'weekly', hasTerrace: false }
-  const [cl, st] = await Promise.all([closuresOn(db, day, 'reservations'), dayState(db, day, opts.exclude)])
+  const cl = await closuresOn(db, day, 'reservations'), st = await dayState(db, day, opts.exclude)
   const slots: Slot[] = [], min = Date.now() + (opts.staff ? -30 : r.minNoticeMinutes) * 6e4
   for (const sv of services) {
     const a = +at(day, sv.open), b = +at(day, sv.close)
